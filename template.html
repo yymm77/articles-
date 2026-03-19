@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>【記事タイトル】｜三原嘉明 論考アーカイブ</title>
+<meta name="description" content="【記事の要約を140字程度で】">
+<!-- OGP（SNSシェア用） -->
+<meta property="og:title" content="【記事タイトル】｜三原嘉明">
+<meta property="og:description" content="【記事の要約】">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1208;
+  --paper: #f8f4ed;
+  --gold: #b8960c;
+  --navy: #1a3a5c;
+  --muted: #6b6457;
+  --border: #e0d8cc;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* ヘッダー */
+header {
+  background: var(--navy);
+  border-bottom: 2px solid var(--gold);
+  position: sticky; top: 0; z-index: 100;
+}
+.header-inner {
+  max-width: 760px; margin: 0 auto;
+  padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.site-link {
+  font-family: 'Noto Serif JP', Georgia, serif;
+  font-size: 14px; color: #a0b4c8; text-decoration: none; letter-spacing: .05em;
+}
+.site-link:hover { color: var(--gold); }
+.back-link {
+  font-size: 12px; color: #a0b4c8; text-decoration: none;
+  display: flex; align-items: center; gap: 4px;
+}
+.back-link:hover { color: #fff; }
+
+/* 記事本体 */
+.article-wrap {
+  max-width: 760px; margin: 0 auto; padding: 40px 24px 60px;
+}
+
+/* カテゴリ・シリーズバッジ */
+.badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.badge {
+  font-size: 11px; font-weight: 500; padding: 3px 10px;
+  border-radius: 3px; letter-spacing: .05em;
+}
+.badge-tech    { background: #e8f0f8; color: #1a3a5c; }
+.badge-invest  { background: #fdf3d8; color: #7a5c00; }
+.badge-history { background: #edf7ed; color: #1a5c2a; }
+.badge-life    { background: #f7edf5; color: #5c1a4a; }
+.badge-serial  { background: var(--navy); color: var(--gold); }
+
+/* タイトルブロック */
+.article-header {
+  border-top: 3px solid var(--navy); /* 第2回は var(--gold) に変更 */
+  padding-top: 18px; margin-bottom: 20px;
+}
+.vol-label { font-size: 11px; color: var(--muted); letter-spacing: .12em; margin-bottom: 6px; }
+h1 {
+  font-family: 'Noto Serif JP', Georgia, serif;
+  font-size: 26px; font-weight: 700; line-height: 1.5;
+  color: var(--ink); margin-bottom: 12px;
+}
+.lead {
+  font-size: 13px; color: var(--muted); line-height: 1.8;
+  border-left: 3px solid var(--gold); padding-left: 12px; margin-bottom: 16px;
+}
+.article-meta {
+  font-size: 11px; color: #aaa;
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 7px 0; margin-bottom: 28px;
+}
+
+/* 本文スタイル */
+h2 {
+  font-family: 'Noto Serif JP', Georgia, serif;
+  font-size: 17px; font-weight: 700;
+  color: var(--navy); /* 第2回は var(--gold) に変更 */
+  border-bottom: 1.5px solid var(--navy); /* 同上 */
+  padding-bottom: 5px; margin: 28px 0 13px;
+}
+p { font-size: 14px; line-height: 1.95; margin-bottom: 14px; }
+strong { font-weight: 700; }
+
+/* 引用ブロック */
+blockquote {
+  margin: 20px 0; padding: 14px 18px;
+  border-left: 4px solid var(--navy);
+  background: #f0ede8; border-radius: 0 6px 6px 0;
+}
+blockquote p {
+  font-family: 'Noto Serif JP', Georgia, serif;
+  font-size: 14px; line-height: 1.9; margin: 0;
+}
+
+/* ハイライトボックス */
+.hl {
+  border-left: 3px solid var(--gold); border-radius: 4px;
+  padding: 13px 16px; margin: 18px 0; background: #fffdf5;
+}
+.hl p { font-size: 13px; line-height: 1.8; margin: 0; }
+.hl strong { color: var(--gold); }
+
+/* KPIカード（3列）*/
+.kpi-grid {
+  display: flex; gap: 10px; margin: 18px 0; flex-wrap: wrap;
+}
+.kpi-card {
+  flex: 1; min-width: 130px;
+  background: #f0ede8; border-radius: 8px; padding: 14px 10px; text-align: center;
+}
+.kpi-num {
+  font-family: 'Noto Serif JP', Georgia, serif;
+  font-size: 22px; font-weight: 700; color: var(--gold);
+  display: block; margin-bottom: 4px;
+}
+.kpi-num-b { color: var(--navy); }
+.kpi-label { font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+/* タイムライン */
+.timeline { margin: 18px 0 18px 8px; border-left: 2px solid var(--border); padding-left: 18px; }
+.tl-item { margin-bottom: 13px; }
+.tl-year { font-size: 11px; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+.tl-year-gold { color: var(--gold); }
+.tl-event { font-size: 13px; line-height: 1.7; }
+
+/* 企業カード */
+.company-card {
+  border: 1px solid var(--border); border-top: 3px solid var(--gold);
+  border-radius: 8px; padding: 18px; margin: 18px 0; background: #fff;
+}
+.company-card-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+.rating-badge {
+  background: var(--gold); color: #fff;
+  font-size: 20px; font-weight: 700; font-family: 'Noto Serif JP', Georgia, serif;
+  width: 46px; height: 46px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.stats-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.stat-item {
+  flex: 1; min-width: 90px;
+  background: #f0ede8; border-radius: 6px; padding: 10px; text-align: center;
+}
+.stat-num { font-size: 16px; font-weight: 700; color: var(--navy); display: block; }
+.stat-label { font-size: 10px; color: var(--muted); line-height: 1.4; margin-top: 2px; display: block; }
+
+/* 棒グラフ */
+.bar-chart { background: #f0ede8; border-radius: 8px; padding: 16px 18px; margin: 18px 0; }
+.bar-chart-title { font-size: 11px; color: var(--muted); margin-bottom: 12px; font-weight: 500; }
+.bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.bar-label { font-size: 11px; color: var(--muted); width: 90px; text-align: right; flex-shrink: 0; }
+.bar-track { flex: 1; height: 26px; background: #fff; border-radius: 4px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 8px; }
+.bar-val { font-size: 11px; color: #fff; font-weight: 700; white-space: nowrap; }
+
+/* 区切り線 */
+hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+
+/* 次回予告 / まとめボックス */
+.conclusion-box {
+  background: var(--navy); border-radius: 8px; padding: 20px 22px; margin-top: 28px;
+}
+.conclusion-title {
+  font-family: 'Noto Serif JP', Georgia, serif;
+  font-size: 15px; font-weight: 700; color: var(--gold); margin-bottom: 10px;
+}
+.conclusion-text { font-size: 13px; line-height: 1.9; color: #c8d4e8; }
+
+/* 前後ナビ */
+.article-nav {
+  display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap;
+}
+.nav-btn {
+  flex: 1; min-width: 200px;
+  border: 1px solid var(--border); border-radius: 8px;
+  padding: 14px 16px; text-decoration: none; color: var(--ink);
+  background: #fff; transition: border-color .2s;
+}
+.nav-btn:hover { border-color: var(--navy); }
+.nav-label { font-size: 10px; color: var(--muted); display: block; margin-bottom: 4px; }
+.nav-title { font-size: 13px; font-weight: 500; line-height: 1.5; }
+.nav-btn.next { text-align: right; }
+
+/* 一覧へ戻るボタン */
+.to-index {
+  display: inline-block; margin-top: 18px;
+  font-size: 13px; color: var(--navy); text-decoration: none;
+  border-bottom: 1px solid var(--border); padding-bottom: 1px;
+}
+.to-index:hover { color: var(--gold); border-color: var(--gold); }
+
+/* 末尾 */
+.article-end { text-align: center; font-size: 12px; color: #aaa; margin-top: 24px; letter-spacing: .2em; }
+
+/* フッター */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 24px; text-align: center;
+  font-size: 12px; color: #aaa;
+}
+footer a { color: var(--navy); text-decoration: none; }
+
+@media (max-width: 600px) {
+  h1 { font-size: 21px; }
+  .kpi-grid { gap: 8px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="site-link" href="../index.html">論考アーカイブ｜三原嘉明</a>
+    <a class="back-link" href="../index.html">← 記事一覧</a>
+  </div>
+</header>
+
+<article class="article-wrap">
+
+  <!-- カテゴリバッジ -->
+  <div class="badges">
+    <span class="badge badge-tech">技術</span>
+    <span class="badge badge-invest">投資</span>
+    <span class="badge badge-serial">連載第●回</span>
+    <!-- 不要なものは削除、必要なものを追加 -->
+    <!-- badge-tech / badge-invest / badge-history / badge-life / badge-serial -->
+  </div>
+
+  <!-- タイトルブロック -->
+  <div class="article-header">
+    <div class="vol-label">第●回　副題をここに</div>
+    <h1>記事タイトルをここに<br>——サブタイトル</h1>
+    <p class="lead">リード文（2〜3行）をここに。記事の要点を簡潔に。</p>
+    <div class="article-meta">20XX年　／　読了目安：約●分</div>
+  </div>
+
+  <!-- KPIカード（数値を強調したい場合） -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <span class="kpi-num">●●</span>
+      <span class="kpi-label">ラベル</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-num kpi-num-b">●●%</span>
+      <span class="kpi-label">ラベル</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-num">×●</span>
+      <span class="kpi-label">ラベル</span>
+    </div>
+  </div>
+
+  <!-- 本文セクション例 -->
+  <h2>見出しをここに</h2>
+
+  <p>本文をここに。<strong>強調したい言葉</strong>はstrongタグを使う。</p>
+
+  <blockquote>
+    <p>引用文・印象的な言葉はここに。</p>
+  </blockquote>
+
+  <div class="hl">
+    <p>ハイライトボックス：<strong>重要なポイント</strong>をここに。</p>
+  </div>
+
+  <!-- 棒グラフ（比較を見せたい場合） -->
+  <div class="bar-chart">
+    <div class="bar-chart-title">グラフタイトル</div>
+    <div class="bar-row">
+      <div class="bar-label">項目A</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:90%;background:#1a3a5c;">
+          <span class="bar-val">数値・説明</span>
+        </div>
+      </div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">項目B</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:30%;background:#b8960c;">
+          <span class="bar-val">数値・説明</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- タイムライン（経緯を示す場合） -->
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">20XX年</div>
+      <div class="tl-event">出来事の説明</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year tl-year-gold">20XX年 ← 現在</div>
+      <div class="tl-event"><strong>重要な出来事</strong></div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- 次回予告 or まとめボックス -->
+  <div class="conclusion-box">
+    <div class="conclusion-title">次回予告 / まとめ</div>
+    <p class="conclusion-text">内容をここに。</p>
+  </div>
+
+  <!-- 末尾マーク（連載完結の場合） -->
+  <!-- <div class="article-end">— 連載・全●回　完 —</div> -->
+
+  <!-- 前後ナビ -->
+  <nav class="article-nav">
+    <a class="nav-btn" href="前の記事.html">
+      <span class="nav-label">← 前の記事</span>
+      <div class="nav-title">前の記事タイトル</div>
+    </a>
+    <a class="nav-btn next" href="次の記事.html">
+      <span class="nav-label">次の記事 →</span>
+      <div class="nav-title">次の記事タイトル</div>
+    </a>
+  </nav>
+
+  <a class="to-index" href="../index.html">← 記事一覧に戻る</a>
+
+</article>
+
+<footer>
+  <p>© 三原嘉明　／　<a href="https://yymm77.github.io/seimei-kagaku/">姓名科学サイト</a>　／　<a href="../index.html">記事一覧</a></p>
+</footer>
+
+</body>
+</html>

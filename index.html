@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>論考・連載アーカイブ｜三原嘉明</title>
+<meta name="description" content="技術・投資・歴史・社会論考・連載小説。制作者による6000本超の記事アーカイブ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1208;
+  --paper: #f8f4ed;
+  --gold: #b8960c;
+  --navy: #1a3a5c;
+  --muted: #6b6457;
+  --border: #e0d8cc;
+  --card-bg: #fff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* ヘッダー */
+header {
+  background: var(--navy);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 2px solid var(--gold);
+}
+.header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.site-title {
+  font-family: 'Noto Serif JP', Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: .05em;
+}
+.site-title span { color: var(--gold); }
+.header-link {
+  font-size: 12px;
+  color: #a0b4c8;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.header-link:hover { color: var(--gold); }
+
+/* ヒーロー */
+.hero {
+  background: var(--navy);
+  color: #fff;
+  padding: 48px 24px 40px;
+  text-align: center;
+}
+.hero h1 {
+  font-family: 'Noto Serif JP', Georgia, serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+.hero h1 em { color: var(--gold); font-style: normal; }
+.hero p {
+  font-size: 13px;
+  color: #a0b4c8;
+  margin-bottom: 24px;
+}
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.hero-stat { text-align: center; }
+.hero-stat strong {
+  font-family: 'Noto Serif JP', Georgia, serif;
+  font-size: 22px;
+  color: var(--gold);
+  display: block;
+}
+.hero-stat span { font-size: 11px; color: #7a9ab8; }
+
+/* 検索＋フィルター */
+.search-bar {
+  max-width: 900px;
+  margin: -20px auto 0;
+  padding: 0 24px;
+  position: relative;
+  z-index: 10;
+}
+.search-box {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+  padding: 20px 24px;
+}
+.search-input-wrap {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.search-input-wrap input {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  outline: none;
+  transition: border-color .2s;
+}
+.search-input-wrap input:focus { border-color: var(--navy); }
+.search-input-wrap input::placeholder { color: #bbb; }
+.cat-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cat-btn {
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  font-size: 12px;
+  font-family: inherit;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all .2s;
+}
+.cat-btn:hover, .cat-btn.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+.cat-btn.active-gold {
+  background: var(--gold);
+  color: #fff;
+  border-color: var(--gold);
+}
+
+/* メインコンテンツ */
+.main {
+  max-width: 900px;
+  margin: 32px auto;
+  padding: 0 24px;
+}
+.result-info {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.result-info strong { color: var(--navy); }
+
+/* 記事カード */
+.articles-grid {
+  display: grid;
+  gap: 14px;
+}
+.article-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px 20px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow .2s, border-color .2s;
+}
+.article-card:hover {
+  box-shadow: 0 3px 14px rgba(0,0,0,0.09);
+  border-color: var(--navy);
+}
+.card-num {
+  font-family: 'Noto Serif JP', Georgia, serif;
+  font-size: 13px;
+  color: var(--gold);
+  min-width: 28px;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+.card-body { flex: 1; min-width: 0; }
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+  flex-wrap: wrap;
+}
+.card-cat {
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 3px;
+  letter-spacing: .05em;
+}
+.cat-tech    { background: #e8f0f8; color: #1a3a5c; }
+.cat-invest  { background: #fdf3d8; color: #7a5c00; }
+.cat-history { background: #edf7ed; color: #1a5c2a; }
+.cat-life    { background: #f7edf5; color: #5c1a4a; }
+.cat-serial  { background: #f0ede8; color: #5c4a1a; }
+.card-date { font-size: 11px; color: #aaa; }
+.card-series { font-size: 10px; color: var(--gold); font-weight: 500; }
+.card-title {
+  font-family: 'Noto Serif JP', Georgia, serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+.card-desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.card-arrow {
+  color: #ccc;
+  font-size: 16px;
+  padding-top: 2px;
+  flex-shrink: 0;
+  transition: color .2s;
+}
+.article-card:hover .card-arrow { color: var(--navy); }
+
+/* 非表示 */
+.article-card.hidden { display: none; }
+
+/* 空メッセージ */
+.empty-msg {
+  text-align: center;
+  padding: 48px 0;
+  color: var(--muted);
+  font-size: 14px;
+  display: none;
+}
+
+/* フッター */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 28px 24px;
+  text-align: center;
+  font-size: 12px;
+  color: #aaa;
+  margin-top: 48px;
+}
+footer a { color: var(--navy); text-decoration: none; }
+footer a:hover { color: var(--gold); }
+
+@media (max-width: 600px) {
+  .hero h1 { font-size: 21px; }
+  .article-card { padding: 14px 14px; }
+  .card-title { font-size: 14px; }
+  .header-link { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="site-title" href="index.html">論考アーカイブ<span>｜三原嘉明</span></a>
+    <a class="header-link" href="https://yymm77.github.io/seimei-kagaku/" target="_blank">← 姓名科学サイトへ</a>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>制作者の<em>論考・連載</em>アーカイブ</h1>
+  <p>技術・投資・歴史・社会・半生の記録</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><strong id="total-count">2</strong><span>本の記事</span></div>
+    <div class="hero-stat"><strong>5</strong><span>カテゴリ</span></div>
+    <div class="hero-stat"><strong>2025〜</strong><span>継続更新中</span></div>
+  </div>
+</div>
+
+<div class="search-bar">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <input type="text" id="searchInput" placeholder="キーワードで検索（例：ブロックチェーン、GAFAM）" oninput="doSearch()">
+    </div>
+    <div class="cat-filters">
+      <button class="cat-btn active" onclick="setCategory('all', this)">すべて</button>
+      <button class="cat-btn" onclick="setCategory('tech', this)">技術・ブロックチェーン</button>
+      <button class="cat-btn" onclick="setCategory('invest', this)">投資・市場分析</button>
+      <button class="cat-btn" onclick="setCategory('history', this)">歴史・社会論考</button>
+      <button class="cat-btn" onclick="setCategory('life', this)">連載小説</button>
+      <button class="cat-btn" onclick="setCategory('serial', this)">連載・シリーズ</button>
+    </div>
+  </div>
+</div>
+
+<main class="main">
+  <div class="result-info">
+    <strong id="result-count">2</strong> 件表示中
+  </div>
+
+  <div class="articles-grid" id="articlesList">
+
+    <!-- 記事カード例：新しい記事を追加するときはこのブロックをコピーして上に追加する -->
+
+    <a class="article-card" href="2025/gafam-2.html"
+       data-cat="tech invest serial"
+       data-title="GENIUS法が動かす暗号資産超大国 世界1.6万金融機関を支える企業"
+       data-desc="米国の法整備がブロックチェーン革命に火をつける。Weiss Ratingsが唯一推奨した企業とは何者か。">
+      <div class="card-num">#2</div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="card-cat cat-tech">技術</span>
+          <span class="card-cat cat-invest">投資</span>
+          <span class="card-date">2025年</span>
+          <span class="card-series">連載第2回（完結）</span>
+        </div>
+        <div class="card-title">GENIUS法が動かす「暗号資産超大国」——世界1.6万金融機関を支える企業</div>
+        <div class="card-desc">米国の法整備がブロックチェーン革命に火をつける。Weiss Ratingsが唯一推奨した企業とは何者か。GENIUS法成立の意義と金融インフラ企業の全貌。</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </a>
+
+    <a class="article-card" href="2025/gafam-1.html"
+       data-cat="tech invest serial"
+       data-title="GAFAMを破壊する第三の革命 13兆ドル市場の夜明け"
+       data-desc="インターネット以来最大の変革が始まっている。生成AIの13倍を超える市場を生み出す基盤技術とは何か。">
+      <div class="card-num">#1</div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="card-cat cat-tech">技術</span>
+          <span class="card-cat cat-invest">投資</span>
+          <span class="card-date">2025年</span>
+          <span class="card-series">連載第1回</span>
+        </div>
+        <div class="card-title">GAFAMを破壊する「第三の革命」——13兆ドル市場の夜明け</div>
+        <div class="card-desc">インターネット以来最大の変革が静かに始まっている。生成AIの13倍を超える市場を生み出す基盤技術の正体と、GAFAMが脅かされる理由。</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </a>
+
+  </div><!-- /articlesList -->
+
+  <div class="empty-msg" id="emptyMsg">該当する記事が見つかりませんでした。</div>
+
+</main>
+
+<footer>
+  <p>© 三原嘉明　／　<a href="https://yymm77.github.io/seimei-kagaku/" target="_blank">姓名科学サイト</a>　／　<a href="template.html">記事テンプレート</a></p>
+</footer>
+
+<script>
+let currentCat = 'all';
+
+function doSearch() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  filterCards(q, currentCat);
+}
+
+function setCategory(cat, btn) {
+  currentCat = cat;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  filterCards(q, cat);
+}
+
+function filterCards(q, cat) {
+  const cards = document.querySelectorAll('.article-card');
+  let visible = 0;
+  cards.forEach(card => {
+    const title = (card.dataset.title || '').toLowerCase();
+    const desc  = (card.dataset.desc  || '').toLowerCase();
+    const cats  = (card.dataset.cat   || '');
+    const matchQ   = !q || title.includes(q) || desc.includes(q);
+    const matchCat = cat === 'all' || cats.includes(cat);
+    if (matchQ && matchCat) {
+      card.classList.remove('hidden');
+      visible++;
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+  document.getElementById('result-count').textContent = visible;
+  document.getElementById('emptyMsg').style.display = visible === 0 ? 'block' : 'none';
+}
+
+// 総記事数をカードから自動カウント
+document.getElementById('total-count').textContent =
+  document.querySelectorAll('.article-card').length;
+</script>
+</body>
+</html>
